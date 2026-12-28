@@ -1,0 +1,8 @@
+"editor.formatOnType": true
+"files.associations": {}
+"chat.mcp.collisionBehavior": "disable"
+"chat.agentFilesLocations": {
+  ".github/agents": true,
+  ".claude/agents": true,
+  "~/.copilot/agents": true
+}
