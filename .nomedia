@@ -6,3 +6,20 @@
   ".claude/agents": true,
   "~/.copilot/agents": true
 }
+{
+  "theme": "Kuromi",
+  "character": {
+    "name": "Kuromi",
+    "franchise": "Sanrio",
+    "birthday": "10-31",
+    "rival": "My Melody"
+  },
+  "palette": {
+    "pastelLilac": "#E6CFF5",
+    "softPurple": "#BD95E4",
+    "pastelPink": "#FA9FD8",
+    "accentPink": "#FF66C1",
+    "darkBlack": "#1A161F",
+    "pureWhite": "#FFFFFF"
+  }
+}
