@@ -35,9 +35,43 @@ jobs:
               sys.exit(1)
           "
 
+      - name: Validate PNG and ZIP assets
+        run: |
+          python3 -c "
+          import pathlib, sys, zipfile
+          PNG_SIG = b'\x89PNG\r\n\x1a\n'
+          failed = []
+          for p in sorted(pathlib.Path('.').rglob('*')):
+              if '.git' in p.parts or not p.is_file():
+                  continue
+              suf = p.suffix.lower()
+              if suf == '.png':
+                  with p.open('rb') as f:
+                      sig = f.read(8)
+                  if sig != PNG_SIG:
+                      print(f'INVALID PNG: {p}', file=sys.stderr)
+                      failed.append(p)
+                  else:
+                      print(f'OK PNG: {p}')
+              elif suf == '.zip':
+                  try:
+                      with zipfile.ZipFile(p) as z:
+                          bad = z.testzip()
+                          if bad is not None:
+                              print(f'CORRUPT ZIP ENTRY: {p} -> {bad}', file=sys.stderr)
+                              failed.append(p)
+                          else:
+                              print(f'OK ZIP: {p} ({len(z.namelist())} files)')
+                  except Exception as e:
+                      print(f'INVALID ZIP: {p} -> {e}', file=sys.stderr)
+                      failed.append(p)
+          if failed:
+              sys.exit(1)
+          "
+
       - name: Check for unresolved merge conflict markers
         run: |
-          if git grep -nE '^(<{7}|={7}|>{7})( |$)' -- ':!*.png' ':!*.jpg' ':!*.zip' ':!kuromi.png/kuromi10'; then
+          if git grep -nE '^(<{7}|={7}|>{7})( |$)' -- ':!*.png' ':!*.jpg' ':!*.zip'; then
             echo "Found unresolved merge conflict markers." >&2
             exit 1
           fi

@@ -1,21 +1,19 @@
-# Security Policy
+# Política de seguridad
 
-## Supported Versions
+## Alcance
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Este repositorio contiene **únicamente recursos gráficos y metadatos** (imágenes PNG, paquetes ZIP y archivos JSON de paleta/configuración). No incluye código ejecutable, aplicaciones Android ni parches instalables, por lo que no utiliza versiones de soporte (`5.x`, `4.x`, etc.).
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | 🉑: |
-| 5.0.x   | 🤡:                |
-| 4.0.x   | 🉑: |
-| < 4.0   | 🤡:                |
+## Qué reportar
 
-## Reporting a Vulnerability
+Puedes avisar si detectas alguno de los siguientes problemas en el repositorio:
 
-Use this section to tell people how to report a vulnerability.
+- Archivos dañados, inesperados o potencialmente maliciosos dentro de los paquetes `.zip`.
+- Información personal, tokens o credenciales subidas por error.
+- Problemas de atribución, licencias o derechos de autor en alguno de los recursos incluidos.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Cómo reportarlo
+
+Abre un **Issue** en este repositorio indicando el archivo afectado y una breve descripción del problema. Para temas sensibles (como credenciales expuestas o reclamos de derechos), utiliza el reporte privado de seguridad de GitHub si está habilitado en el repositorio.
+
+Las consultas se revisarán tan pronto como sea posible.

@@ -1,0 +1,25 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales y de respaldo
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Artefactos locales de Android / Morphe (evitar subir APKs o llaves de firma)
+*.apk
+*.apks
+*.xapk
+*.aab
+*.idsig
+*.keystore
+*.jks
+
+# Configuraciones locales de VS Code (conservar ajustes compartidos)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

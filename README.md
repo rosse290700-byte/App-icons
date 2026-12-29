@@ -22,12 +22,10 @@ Los archivos principales se encuentran en la carpeta [`kuromi.png/`](kuromi.png/
 
 ### Archivos comprimidos
 
-| Archivo | Formato real | Tamaño | Contenido |
+| Archivo | Formato | Tamaño | Contenido |
 | --- | :---: | ---: | --- |
-| [`kuromi.png/kuromi10`](kuromi.png/kuromi10) | ZIP *(sin extensión `.zip`)* | 1.5 MB | `vecteezy_cute-gothic-bunny-background_24624898.eps`, `.jpg` y `Vecteezy-License-Information.pdf` |
+| [`kuromi.png/kuromi10.zip`](kuromi.png/kuromi10.zip) | ZIP | 1.5 MB | `vecteezy_cute-gothic-bunny-background_24624898.eps`, `.jpg` y `Vecteezy-License-Information.pdf` |
 | [`kuromi.png/kuromi11.zip`](kuromi.png/kuromi11.zip) | ZIP | 4.3 MB | `vecteezy_cute-little-bunny-in-social-media-story-template_23948998.eps`, `.jpg` y `Vecteezy-License-Information.pdf` |
-
-> Si tu sistema no abre `kuromi10` directamente, añádele la extensión `.zip` al descomprimirlo localmente.
 
 ## Paleta de colores
 
@@ -62,17 +60,16 @@ La compatibilidad y el procedimiento exacto dependen de cada aplicación, el par
 
 ```text
 App-icons/
-├── .github/workflows/blank.yml   # Plantilla de GitHub Actions
+├── .github/workflows/blank.yml   # Validación automática del repositorio (JSON, PNG/ZIP, conflictos y README)
 ├── .vscode/                      # Configuración recomendada del editor
-│   ├── apk.code-snippets         # Plantilla de snippets
 │   ├── extensions.json           # Extensiones recomendadas
 │   └── settings.json             # Ajustes del área de trabajo
 ├── kuromi.png/                   # Imágenes PNG y paquetes ZIP de Kuromi
+├── .gitignore                    # Exclusiones de sistema, temporales y artefactos Android
 ├── .nomedia                      # Marcador para evitar indexación en Android
 ├── kuromi-palette.json           # Metadatos y paleta de colores Kuromi
-├── Untitled-1.jsonc              # Borrador de tema de color para VS Code
 ├── README.md
-└── SECURITY.md                   # Plantilla de política de seguridad
+└── SECURITY.md                   # Política de seguridad
 ```
 
 ## Recursos adicionales
@@ -85,4 +82,4 @@ También puedes consultar y descargar la colección compartida en Google Drive:
 
 Este es un proyecto no oficial y no está afiliado ni respaldado por Sanrio, Morphe ni los desarrolladores de las aplicaciones que se personalicen. **Kuromi** y los personajes, nombres y marcas relacionados pertenecen a Sanrio y/o a sus respectivos titulares.
 
-Este repositorio no declara una licencia general sobre los archivos incluidos ni garantiza que estén libres de derechos. En particular, `kuromi10` y `kuromi11.zip` contienen archivos `Vecteezy-License-Information.pdf` con las condiciones específicas de cada descarga. Antes de usar, modificar o redistribuir cualquier recurso fuera del ámbito personal, verifica su autoría, licencia y permisos aplicables.
+Este repositorio no declara una licencia general sobre los archivos incluidos ni garantiza que estén libres de derechos. En particular, `kuromi10.zip` y `kuromi11.zip` contienen archivos `Vecteezy-License-Information.pdf` con las condiciones específicas de cada descarga. Antes de usar, modificar o redistribuir cualquier recurso fuera del ámbito personal, verifica su autoría, licencia y permisos aplicables.
