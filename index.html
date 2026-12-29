@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Icons — Galería Kuromi para Morphe</title>
+    <meta
+      name="description"
+      content="Galería estática ligera de iconos Kuromi y paleta de colores para personalizar aplicaciones Android con parches de Morphe."
+    />
+    <link rel="icon" type="image/png" href="kuromi.png/kuromi09.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-copy">
+          <p class="eyebrow">Colección de recursos gráficos · Morphe</p>
+          <h1>App Icons</h1>
+          <p class="lead">
+            Vista previa interactiva de los recursos <strong>Kuromi</strong>. Prueba cada icono
+            sobre distintos fondos y máscaras de launcher Android antes de aplicarlo en tu parche.
+          </p>
+          <div class="header-meta" id="header-meta">
+            <span>9 PNG con transparencia</span>
+            <span aria-hidden="true">·</span>
+            <span>2 paquetes ZIP</span>
+            <span aria-hidden="true">·</span>
+            <span>6 colores base</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a
+            id="link-github"
+            class="btn btn-primary"
+            href="https://github.com/rosse290700-byte/App-icons"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver en GitHub
+          </a>
+          <a
+            id="link-drive"
+            class="btn btn-secondary"
+            href="https://drive.google.com/drive/folders/1TVgtI3MeYiO9YMsTWwDbx4qi9tSAY40n?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Drive
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="gallery-scope">
+        <section class="controls-bar" aria-label="Controles de galería">
+          <div class="controls-row">
+            <div class="control-group" role="tablist" aria-label="Filtrar iconos">
+              <button
+                id="filter-all"
+                type="button"
+                class="chip active"
+                role="tab"
+                aria-selected="true"
+                data-filter="all"
+              >
+                Todos <span class="chip-count" id="count-all">9</span>
+              </button>
+              <button
+                id="filter-square"
+                type="button"
+                class="chip"
+                role="tab"
+                aria-selected="false"
+                data-filter="square"
+              >
+                1:1 Cuadrados <span class="chip-count" id="count-square">3</span>
+              </button>
+              <button
+                id="filter-non-square"
+                type="button"
+                class="chip"
+                role="tab"
+                aria-selected="false"
+                data-filter="non-square"
+              >
+                No cuadrados <span class="chip-count" id="count-non-square">6</span>
+              </button>
+            </div>
+
+            <div class="search-wrap">
+              <label for="search-input" class="sr-only">Buscar icono</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Buscar archivo (ej. kuromi03)…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="controls-row controls-row-preview">
+            <div class="preview-control">
+              <span class="control-label">Fondo</span>
+              <div class="swatch-toggles" role="group" aria-label="Fondo de vista previa">
+                <button
+                  id="bg-checker"
+                  type="button"
+                  class="bg-btn active"
+                  data-bg="checker"
+                  title="Fondo transparente (damero)"
+                  aria-label="Fondo damero transparente"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  id="bg-light"
+                  type="button"
+                  class="bg-btn"
+                  data-bg="light"
+                  title="Fondo claro (#FFFFFF)"
+                  aria-label="Fondo claro"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  id="bg-dark"
+                  type="button"
+                  class="bg-btn"
+                  data-bg="dark"
+                  title="Fondo oscuro (#1A161F)"
+                  aria-label="Fondo oscuro"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  id="bg-lilac"
+                  type="button"
+                  class="bg-btn"
+                  data-bg="lilac"
+                  title="Fondo lila pastel (#E6CFF5)"
+                  aria-label="Fondo lila pastel"
+                  aria-pressed="false"
+                ></button>
+                <button
+                  id="bg-pink"
+                  type="button"
+                  class="bg-btn"
+                  data-bg="pink"
+                  title="Fondo rosa pastel (#FA9FD8)"
+                  aria-label="Fondo rosa pastel"
+                  aria-pressed="false"
+                ></button>
+              </div>
+            </div>
+
+            <div class="preview-control">
+              <span class="control-label">Máscara</span>
+              <div class="mask-toggles" role="group" aria-label="Forma de máscara del icono">
+                <button
+                  id="mask-original"
+                  type="button"
+                  class="mask-btn active"
+                  data-mask="original"
+                  aria-pressed="true"
+                >
+                  Original
+                </button>
+                <button
+                  id="mask-square"
+                  type="button"
+                  class="mask-btn"
+                  data-mask="square"
+                  aria-pressed="false"
+                >
+                  Cuadrado
+                </button>
+                <button
+                  id="mask-squircle"
+                  type="button"
+                  class="mask-btn"
+                  data-mask="squircle"
+                  aria-pressed="false"
+                >
+                  Redondeado
+                </button>
+                <button
+                  id="mask-circle"
+                  type="button"
+                  class="mask-btn"
+                  data-mask="circle"
+                  aria-pressed="false"
+                >
+                  Círculo
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="gallery-section" aria-labelledby="gallery-heading">
+          <div class="section-head">
+            <h2 id="gallery-heading">Iconos PNG</h2>
+            <p class="section-sub" id="results-summary">Mostrando 9 de 9 imágenes</p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <p>No se encontraron iconos con ese filtro o búsqueda.</p>
+            <button id="btn-reset-filters" type="button" class="btn btn-secondary">
+              Restablecer filtros
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <section class="palette-section" id="paleta" aria-labelledby="palette-heading">
+        <div class="section-head">
+          <h2 id="palette-heading">Paleta de colores</h2>
+          <p class="section-sub">
+            Cargada desde
+            <a href="kuromi-palette.json" target="_blank" rel="noopener noreferrer">kuromi-palette.json</a>
+            — haz clic en un color para copiar su código HEX.
+          </p>
+        </div>
+        <div class="palette-grid" id="palette-grid"></div>
+      </section>
+
+      <section class="archives-section" id="paquetes" aria-labelledby="archives-heading">
+        <div class="section-head">
+          <h2 id="archives-heading">Paquetes comprimidos</h2>
+          <p class="section-sub">
+            Incluyen archivos vectoriales <code>.eps</code>, vistas <code>.jpg</code> y su documento de licencia.
+          </p>
+        </div>
+        <div class="archives-grid" id="archives-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          Proyecto no oficial para personalización con <strong>Morphe</strong>. No está afiliado ni respaldado por Sanrio ni Morphe.
+          <strong>Kuromi</strong> y las marcas asociadas pertenecen a Sanrio y/o a sus respectivos titulares.
+        </p>
+        <p class="footer-note">
+          Verifica la licencia de cada recurso antes de redistribuirlo fuera de uso personal (revisa <code>Vecteezy-License-Information.pdf</code> dentro de los ZIP).
+        </p>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      id="preview-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-top">
+          <div>
+            <h2 id="modal-title">kuromi01.png</h2>
+            <p class="modal-subtitle" id="modal-subtitle">2000 × 2000 · PNG indexado (tRNS)</p>
+          </div>
+          <button
+            id="modal-close"
+            type="button"
+            class="icon-btn"
+            aria-label="Cerrar vista previa"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-stage-wrap">
+            <button
+              id="modal-prev"
+              type="button"
+              class="nav-btn nav-prev"
+              aria-label="Icono anterior"
+            >
+              ‹
+            </button>
+
+            <div class="preview-stage modal-stage" id="modal-stage" data-bg="checker" data-mask="original">
+              <div class="icon-frame">
+                <img id="modal-image" src="" alt="" />
+              </div>
+            </div>
+
+            <button
+              id="modal-next"
+              type="button"
+              class="nav-btn nav-next"
+              aria-label="Siguiente icono"
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="modal-panel">
+            <div class="modal-control">
+              <span class="control-label">Fondo</span>
+              <div class="swatch-toggles" id="modal-bg-toggles" role="group" aria-label="Fondo en modal">
+                <button type="button" class="bg-btn active" data-bg="checker" aria-label="Damero transparente"></button>
+                <button type="button" class="bg-btn" data-bg="light" aria-label="Claro"></button>
+                <button type="button" class="bg-btn" data-bg="dark" aria-label="Oscuro"></button>
+                <button type="button" class="bg-btn" data-bg="lilac" aria-label="Lila"></button>
+                <button type="button" class="bg-btn" data-bg="pink" aria-label="Rosa"></button>
+              </div>
+            </div>
+
+            <div class="modal-control">
+              <span class="control-label">Máscara</span>
+              <div class="mask-toggles" id="modal-mask-toggles" role="group" aria-label="Máscara en modal">
+                <button type="button" class="mask-btn active" data-mask="original">Original</button>
+                <button type="button" class="mask-btn" data-mask="square">Cuadrado</button>
+                <button type="button" class="mask-btn" data-mask="squircle">Redondeado</button>
+                <button type="button" class="mask-btn" data-mask="circle">Círculo</button>
+              </div>
+            </div>
+
+            <dl class="meta-list" id="modal-meta"></dl>
+
+            <div class="modal-actions">
+              <a id="modal-download" class="btn btn-primary" href="#" download>
+                Descargar PNG
+              </a>
+              <button id="modal-copy-url" type="button" class="btn btn-secondary">
+                Copiar enlace raw
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

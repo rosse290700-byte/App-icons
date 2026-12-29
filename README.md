@@ -4,6 +4,8 @@ Colección de recursos gráficos con temática de **Kuromi** (estética *cute / 
 
 > Este repositorio contiene únicamente materiales gráficos y de referencia. No incluye aplicaciones Android ni parches instalables por sí mismo.
 
+**[Abrir galería interactiva en GitHub Pages](https://rosse290700-byte.github.io/App-icons/)** — previsualiza los iconos sobre fondo claro, oscuro, damero o colores de la paleta y prueba máscaras cuadradas, redondeadas y circulares.
+
 ## Vista previa y catálogo
 
 Los archivos principales se encuentran en la carpeta [`kuromi.png/`](kuromi.png/). Todos los PNG incluyen información de transparencia (`tRNS` en imágenes indexadas o canal alfa `RGBA`).
@@ -66,7 +68,11 @@ App-icons/
 │   └── settings.json             # Ajustes del área de trabajo
 ├── kuromi.png/                   # Imágenes PNG y paquetes ZIP de Kuromi
 ├── .gitignore                    # Exclusiones de sistema, temporales y artefactos Android
+├── .nojekyll                     # Desactiva Jekyll en GitHub Pages
 ├── .nomedia                      # Marcador para evitar indexación en Android
+├── index.html                    # Galería estática para GitHub Pages
+├── styles.css                    # Estilos con la paleta de Kuromi
+├── app.js                        # Filtros, fondos, máscaras y vista previa modal
 ├── kuromi-palette.json           # Metadatos y paleta de colores Kuromi
 ├── README.md
 └── SECURITY.md                   # Política de seguridad
