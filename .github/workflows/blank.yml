@@ -1,36 +1,57 @@
-# This is a basic workflow to help you get started with Actions
+name: Validate repository
 
-name: CI
-
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "Premium" branch
   push:
-    branches: [ "Premium" ]
+    branches: [ "png" ]
   pull_request:
-    branches: [ "Premium" ]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [ "png" ]
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+permissions:
+  contents: read
+
 jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
+  validate:
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
-
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
+      - name: Validate JSON files
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          python3 -c "
+          import json, pathlib, sys
+          failed = []
+          for p in sorted(pathlib.Path('.').rglob('*.json')):
+              if '.git' in p.parts:
+                  continue
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+                  print(f'OK: {p}')
+              except Exception as e:
+                  print(f'ERROR: {p} -> {e}', file=sys.stderr)
+                  failed.append(p)
+          if failed:
+              sys.exit(1)
+          "
+
+      - name: Check for unresolved merge conflict markers
+        run: |
+          if git grep -nE '^(<{7}|={7}|>{7})( |$)' -- ':!*.png' ':!*.jpg' ':!*.zip' ':!kuromi.png/kuromi10'; then
+            echo "Found unresolved merge conflict markers." >&2
+            exit 1
+          fi
+          echo "No merge conflict markers found."
+
+      - name: Verify local references in README.md
+        run: |
+          python3 -c "
+          import pathlib, re, sys
+          text = pathlib.Path('README.md').read_text(encoding='utf-8')
+          refs = set(re.findall(r'src=\"([^\"]+)\"', text) + [m for m in re.findall(r'\]\(([^)]+)\)', text) if not m.startswith(('http://', 'https://', '#'))])
+          missing = sorted(r for r in refs if not pathlib.Path(r).exists())
+          if missing:
+              print('Missing local references in README.md:', missing, file=sys.stderr)
+              sys.exit(1)
+          print(f'OK: {len(refs)} local references verified.')
+          "
